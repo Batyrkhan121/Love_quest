@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DATE QUEST - Выбор Хаоса</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&amp;family=Onest:wght@400;600;800&amp;family=Space+Grotesk:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#cc97ff",
+              "secondary": "#f673b7",
+              "surface-container-low": "#131313",
+              "on-secondary-container": "#ffbeda",
+              "secondary-dim": "#f271b5",
+              "primary": "#cc97ff",
+              "on-surface": "#ffffff",
+              "inverse-surface": "#fcf8f8",
+              "error-dim": "#d73357",
+              "on-error": "#490013",
+              "tertiary-fixed": "#ff909c",
+              "tertiary": "#ff95a0",
+              "surface-container": "#1a1919",
+              "outline-variant": "#494847",
+              "on-primary-container": "#360061",
+              "secondary-container": "#85145a",
+              "on-surface-variant": "#adaaaa",
+              "surface-container-highest": "#262626",
+              "on-secondary-fixed-variant": "#922164",
+              "surface-variant": "#262626",
+              "primary-dim": "#9c48ea",
+              "background": "#0e0e0e",
+              "tertiary-fixed-dim": "#fa7c8b",
+              "on-error-container": "#ffb2b9",
+              "surface-container-high": "#201f1f",
+              "inverse-on-surface": "#565554",
+              "on-primary-fixed-variant": "#430076",
+              "on-tertiary-container": "#570018",
+              "surface-container-lowest": "#000000",
+              "error": "#ff6e84",
+              "error-container": "#a70138",
+              "on-tertiary": "#680921",
+              "primary-fixed-dim": "#b971ff",
+              "primary-container": "#c284ff",
+              "on-secondary-fixed": "#690045",
+              "surface-bright": "#2c2c2c",
+              "on-tertiary-fixed-variant": "#711227",
+              "inverse-primary": "#842cd3",
+              "secondary-fixed": "#ffc0db",
+              "on-secondary": "#4a002f",
+              "tertiary-dim": "#f47786",
+              "on-tertiary-fixed": "#39000d",
+              "tertiary-container": "#fe7e8e",
+              "on-primary": "#47007c",
+              "primary-fixed": "#c284ff",
+              "on-primary-fixed": "#000000",
+              "outline": "#777575",
+              "surface-dim": "#0e0e0e",
+              "secondary-fixed-dim": "#ffabd1",
+              "on-background": "#ffffff",
+              "surface": "#0e0e0e"
+            },
+            fontFamily: {
+              "headline": ["Unbounded", "Space Grotesk"],
+              "body": ["Onest", "Plus Jakarta Sans"],
+              "label": ["Onest", "Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .dot-grid {
+        background-image: radial-gradient(circle, #494847 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .glow-text {
+        text-shadow: 0 0 20px rgba(204, 151, 255, 0.4);
+      }
+      @keyframes pulse-red-deep {
+        0%, 100% { box-shadow: 0 0 20px rgba(255, 110, 132, 0.1), inset 0 0 0px rgba(255, 110, 132, 0); }
+        50% { box-shadow: 0 0 60px rgba(255, 110, 132, 0.4), inset 0 0 20px rgba(255, 110, 132, 0.15); }
+      }
+      .hardcore-pulse {
+        animation: pulse-red-deep 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        border-color: rgba(255, 110, 132, 0.4) !important;
+      }
+      @keyframes glitch-sharp {
+        0% { transform: translate(0); filter: none; }
+        2% { transform: translate(-2px, 1px); filter: contrast(1.2) brightness(1.1); }
+        4% { transform: translate(2px, -1px); }
+        6% { transform: translate(0); filter: none; }
+        98% { transform: translate(0); }
+        100% { transform: translate(0); }
+      }
+      .glitch-bg {
+        animation: glitch-sharp 5s infinite;
+        background: radial-gradient(circle at center, rgba(255,0,0,0.05) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .spring-transition {
+        transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes float-up {
+        0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+        10% { opacity: 0.15; }
+        90% { opacity: 0.15; }
+        100% { transform: translateY(-15vh) scale(1.3); opacity: 0; }
+      }
+      .luv-motion-heart {
+        position: fixed;
+        bottom: -100px;
+        pointer-events: none;
+        z-index: 1;
+        animation: float-up 20s linear infinite;
+      }
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.2); }
+      }
+      .nav-dot {
+        animation: pulse-dot 2s infinite;
+      }
+      .unbounded { font-family: 'Unbounded', sans-serif; }
+    
+      @keyframes text-shimmer {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      .shimmer-text {
+        background: linear-gradient(
+          90deg, 
+          #ffffff 0%, 
+          #ffffff 40%, 
+          #cc97ff 50%, 
+          #ffffff 60%, 
+          #ffffff 100%
+        );
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: text-shimmer 4s linear infinite;
+      }
+      @keyframes smooth-heartbeat {
+        0%, 100% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 10px rgba(204, 151, 255, 0.4); }
+        50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 20px rgba(204, 151, 255, 0.8); }
+      }
+      .nav-dot-refined {
+        animation: smooth-heartbeat 1.5s ease-in-out infinite;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-container overflow-x-hidden min-h-screen flex flex-col">
+<!-- Background Elements -->
+<div class="fixed inset-0 dot-grid opacity-20 z-0"></div>
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0" id="luv-motion-container"></div>
+<script>
+        const container = document.getElementById('luv-motion-container');
+        const heartCount = 24;
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'luv-motion-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 20 + 's';
+            heart.style.animationDuration = (Math.random() * 15 + 20) + 's';
+            heart.innerHTML = `
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" class="text-white opacity-5">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            `;
+            container.appendChild(heart);
+        }
+    </script>
+<!-- Glitch Overlay for Hardcore Mode -->
+<div class="fixed inset-0 glitch-bg z-0 opacity-0 transition-opacity duration-1000" id="global-glitch"></div>
+<!-- Top Navigation Bar (Premium Frosted Glass) -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full border border-white/10 bg-zinc-900/40 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex justify-between items-center px-10 py-4 z-50">
+<div class="flex items-center gap-3">
+<div class="text-2xl font-black font-headline tracking-tighter flex items-center gap-2">
+<div class="shimmer-text flex items-center">
+        DATE <span class="italic ml-2">QUEST</span>
+</div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary nav-dot-refined"></div>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-zinc-400 hover:text-white transition-colors text-sm font-bold tracking-widest uppercase" href="#">Explore</a>
+<a class="text-zinc-400 hover:text-white transition-colors text-sm font-bold tracking-widest uppercase" href="#">Vibe Check</a>
+<a class="text-zinc-400 hover:text-white transition-colors text-sm font-bold tracking-widest uppercase" href="#">Matchmaking</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-zinc-400 hover:text-white transition-all hover:rotate-12" data-icon="notifications">notifications</button>
+<div class="flex items-center gap-3 pl-6 border-l border-white/10">
+<div class="w-10 h-10 rounded-full border-2 border-primary/40 p-0.5 overflow-hidden ring-4 ring-primary/5">
+<img alt="Profile" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaNiHjPAcUYNUb2QG0YRuRKEIVLGT3p0d5y_T7AorffneLT-lJsYwaViWgAnq9fgT7pPag6Ilw0cdweOQPoC2Z8E0VJqbeAN90jKIqdaca6fF8NL_vJLcoGO6q54NEDI-ZvWuDc2q-e8Z2CfmJGdGs0Ah4lWOEnYHGNR_lGq6Xzjye_NXbW982MBopD9jX8fi99QT-EaYOJcCQlRY_KqJiXHOqri1yPlezj-PnYeVmxaYOTcJACpedMzm_GK8npF4ovFs9hEDWcgGt"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content centered on Desktop -->
+<main class="relative z-10 flex-grow flex flex-col items-center justify-center pt-32 pb-20 px-6 max-w-7xl mx-auto w-full">
+<!-- Section Header -->
+<header class="text-center mb-16">
+<span class="font-label text-primary font-bold tracking-[0.4em] uppercase text-xs mb-6 block">PRE-MATCH CONFIGURATION</span>
+<h1 class="font-headline font-black text-5xl md:text-7xl lg:text-8xl text-on-surface leading-tight tracking-tighter glow-text uppercase">
+                ВЫБЕРИ СВОЙ <span class="text-secondary transition-colors duration-700 block md:inline" id="headline-accent">УРОВЕНЬ ХАОСА</span>
+</h1>
+</header>
+<!-- Centered Layout for Interactive Content -->
+<div class="w-full max-w-4xl grid md:grid-cols-12 gap-12 items-center">
+<!-- Left Side: Slider & Level Selector -->
+<div class="md:col-span-12 flex flex-col gap-12">
+<div class="relative h-24 flex items-center justify-between px-10">
+<!-- Mechanical Slider Track -->
+<div class="absolute h-1.5 inset-x-0 bg-surface-container-highest rounded-full mx-10"></div>
+<!-- Selection Indicator (Smooth Spring Physics) -->
+<div class="absolute h-1.5 spring-transition rounded-full shadow-[0_0_20px_rgba(255,110,132,0.5)] bg-gradient-to-r from-secondary to-error" id="slider-indicator" style="left: 66%; width: 34%;">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-[6px] border-error shadow-[0_0_30px_rgba(255,110,132,0.8)] spring-transition cursor-grab active:cursor-grabbing" id="slider-knob"></div>
+</div>
+<!-- Labels mapped to grid -->
+<div class="w-full flex justify-between z-10">
+<div class="text-center group cursor-pointer flex flex-col items-center" id="level-lite" onclick="setLevel('lite')">
+<span class="block font-headline font-bold text-zinc-500 group-hover:text-zinc-300 transition-colors duration-300 text-sm md:text-lg">LITE</span>
+<div class="w-3 h-3 rounded-full bg-zinc-700 mt-4 transition-all duration-300"></div>
+</div>
+<div class="text-center group cursor-pointer flex flex-col items-center" id="level-normal" onclick="setLevel('normal')">
+<span class="block font-headline font-bold text-zinc-500 group-hover:text-zinc-300 transition-colors duration-300 text-sm md:text-lg">NORMAL</span>
+<div class="w-3 h-3 rounded-full bg-zinc-700 mt-4 transition-all duration-300"></div>
+</div>
+<div class="text-center group cursor-pointer flex flex-col items-center scale-125" id="level-hardcore" onclick="setLevel('hardcore')">
+<span class="block font-headline font-black text-on-surface text-sm md:text-lg text-error drop-shadow-[0_0_12px_rgba(255,110,132,0.6)] transition-all duration-300">HARDCORE</span>
+<div class="w-3 h-3 rounded-full bg-error mt-4 shadow-[0_0_12px_#ff6e84] transition-all duration-300"></div>
+</div>
+</div>
+</div>
+<!-- Chaos Details Bento (Desktop focus) -->
+<div class="bg-surface-container-high rounded-3xl p-10 md:p-12 border border-white/5 relative overflow-hidden group transition-all duration-1000 backdrop-blur-sm" id="difficulty-card">
+<!-- Animated Decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-error/10 blur-[100px] rounded-full -mr-32 -mt-32 spring-transition" id="card-glow"></div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+<div class="flex items-center gap-6">
+<div class="p-5 bg-surface-container-highest rounded-[2rem] spring-transition border border-white/5 shadow-inner" id="icon-bg">
+<span class="material-symbols-outlined text-error text-4xl spring-transition" id="mode-icon">warning</span>
+</div>
+<div>
+<h3 class="font-headline font-black text-3xl md:text-4xl spring-transition tracking-tight" id="mode-title">HARDCORE MODE</h3>
+<span class="bg-error/20 text-error font-label text-[10px] px-3 py-1 rounded-full border border-error/30 uppercase tracking-widest font-bold spring-transition inline-block mt-2" id="badge">CURRENT CHOICE</span>
+</div>
+</div>
+<!-- XP Clarity -->
+<div class="flex gap-4 p-5 bg-error/10 rounded-2xl border border-error/20 items-center spring-transition" id="info-box">
+<span class="material-symbols-outlined text-error text-2xl" id="info-icon">bolt</span>
+<p class="text-sm font-headline font-black text-error/90 uppercase tracking-tighter" id="mode-bonus">
+                                Extreme chaos, +50% XP
+                            </p>
+</div>
+</div>
+<p class="text-on-surface-variant leading-relaxed text-lg md:text-xl font-medium max-w-3xl mb-12" id="mode-desc">
+                        Тотальный хаос. Никаких правил. Только самые безумные локации и испытания, которые ты будешь вспоминать всю жизнь (или пытаться забыть).
+                    </p>
+<!-- Desktop Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest/50 p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+<span class="block text-xs font-label text-zinc-500 uppercase tracking-[0.2em] mb-4">Cringe Factor</span>
+<div class="flex gap-2 text-error" id="star-container">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest/50 p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+<span class="block text-xs font-label text-zinc-500 uppercase tracking-[0.2em] mb-4">Chaos Probability</span>
+<span class="font-headline font-black text-4xl text-error spring-transition tracking-tighter" id="chaos-val">99%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary CTA centered below -->
+<div class="md:col-span-12 flex flex-col items-center gap-6 mt-8">
+<button class="group relative w-full max-w-xl h-24 bg-primary rounded-2xl shadow-[0_0_50px_rgba(204,151,255,0.3)] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_70px_rgba(204,151,255,0.5)] active:scale-95 flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-white/20 to-primary-dim opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<span class="relative z-10 font-headline font-black text-2xl text-on-primary tracking-tighter flex items-center gap-4 uppercase">
+                        ВОРВАТЬСЯ В QUEST
+                        <span class="material-symbols-outlined transition-transform duration-500 group-hover:translate-x-3 text-3xl" data-icon="trending_flat">trending_flat</span>
+</span>
+</button>
+<div class="flex flex-col items-center gap-2">
+<p class="text-xs font-label text-zinc-500 uppercase tracking-[0.3em] font-bold">Average search time: 2-3 minutes.</p>
+<div class="flex gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-zinc-700"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-zinc-700"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-zinc-700"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Scripts for Logic -->
+<script>
+      const levels = {
+        'lite': {
+          left: '0%', width: '34%', color: 'primary', accent: 'primary',
+          title: 'LITE MODE', desc: 'Мягкое начало. Уютные кофейни, прогулки под луной и разговоры по душам. Идеально для первого свидания и тех, кто не любит лишний стресс.',
+          bonus: 'Casual start, Standard XP',
+          cringe: 1, chaos: '5%', icon: 'spa', themeColor: '#cc97ff'
+        },
+        'normal': {
+          left: '33%', width: '34%', color: 'primary', accent: 'primary',
+          title: 'NORMAL MODE', desc: 'Золотая середина. Караоке-баттлы, квесты в реальности и спонтанные поездки. Будет весело, динамично и немного неловко.',
+          bonus: 'Increased intensity, +25% XP',
+          cringe: 3, chaos: '40%', icon: 'rocket_launch', themeColor: '#cc97ff'
+        },
+        'hardcore': {
+          left: '66%', width: '34%', color: 'error', accent: 'secondary',
+          title: 'HARDCORE MODE', desc: 'Тотальный хаос. Никаких правил. Только самые безумные локации и испытания, которые ты будешь вспоминать всю жизнь (или пытаться забыть).',
+          bonus: 'Extreme chaos, +50% XP',
+          cringe: 5, chaos: '99%', icon: 'warning', themeColor: '#ff6e84'
+        }
+      };
+
+      const indicator = document.getElementById('slider-indicator');
+      const knob = document.getElementById('slider-knob');
+      const card = document.getElementById('difficulty-card');
+      const glitch = document.getElementById('global-glitch');
+      const headlineAccent = document.getElementById('headline-accent');
+
+      function setLevel(id) {
+        const data = levels[id];
+        
+        // Update Slider
+        indicator.style.left = data.left;
+        indicator.style.width = data.width;
+        
+        if(id === 'hardcore') {
+            indicator.style.background = 'linear-gradient(to right, #f673b7, #ff6e84)';
+            indicator.style.boxShadow = '0 0 30px rgba(255, 110, 132, 0.4)';
+            knob.style.borderColor = '#ff6e84';
+            knob.style.boxShadow = '0 0 40px rgba(255, 110, 132, 0.7)';
+            headlineAccent.className = "text-secondary transition-colors duration-700 block md:inline";
+            glitch.style.opacity = '1';
+            card.classList.add('hardcore-pulse');
+        } else {
+            indicator.style.background = '#cc97ff';
+            indicator.style.boxShadow = '0 0 30px rgba(204, 151, 255, 0.3)';
+            knob.style.borderColor = '#cc97ff';
+            knob.style.boxShadow = '0 0 40px rgba(204, 151, 255, 0.5)';
+            headlineAccent.className = "text-primary transition-colors duration-700 block md:inline";
+            glitch.style.opacity = '0';
+            card.classList.remove('hardcore-pulse');
+        }
+
+        // Update Step Text Styles
+        ['lite', 'normal', 'hardcore'].forEach(lvl => {
+          const el = document.getElementById('level-' + lvl);
+          const text = el.querySelector('span');
+          const dot = el.querySelector('div');
+          
+          if(lvl === id) {
+            el.classList.add('scale-125');
+            if(id === 'hardcore') {
+                text.className = 'block font-headline font-black text-sm md:text-lg text-error drop-shadow-[0_0_12px_rgba(255, 110, 132, 0.6)] transition-all duration-300';
+                dot.className = 'w-3 h-3 rounded-full bg-error mt-4 shadow-[0_0_12px_#ff6e84] transition-all duration-300';
+            } else {
+                text.className = 'block font-headline font-black text-sm md:text-lg text-primary drop-shadow-[0_0_12px_rgba(204, 151, 255, 0.6)] transition-all duration-300';
+                dot.className = 'w-3 h-3 rounded-full bg-primary mt-4 shadow-[0_0_12px_#cc97ff] transition-all duration-300';
+            }
+          } else {
+            el.classList.remove('scale-125');
+            text.className = 'block font-headline font-bold text-zinc-500 group-hover:text-zinc-300 text-sm md:text-lg transition-all duration-300';
+            dot.className = 'w-3 h-3 rounded-full bg-zinc-700 mt-4 transition-all duration-300';
+          }
+        });
+
+        // Update Card Content
+        document.getElementById('mode-title').textContent = data.title;
+        document.getElementById('mode-desc').textContent = data.desc;
+        document.getElementById('mode-bonus').textContent = data.bonus;
+        document.getElementById('chaos-val').textContent = data.chaos;
+        
+        const icon = document.getElementById('mode-icon');
+        icon.textContent = data.icon;
+        
+        const stars = document.getElementById('star-container').querySelectorAll('span');
+        stars.forEach((s, i) => {
+            s.style.opacity = i < data.cringe ? '1' : '0.15';
+            s.style.color = data.themeColor;
+        });
+
+        const infoBox = document.getElementById('info-box');
+        const badge = document.getElementById('badge');
+        const chaosVal = document.getElementById('chaos-val');
+        const modeBonus = document.getElementById('mode-bonus');
+        const infoIcon = document.getElementById('info-icon');
+
+        if(id === 'hardcore') {
+            infoBox.className = "flex gap-4 p-5 bg-error/10 rounded-2xl border border-error/20 items-center spring-transition";
+            badge.className = "bg-error/20 text-error font-label text-[10px] px-3 py-1 rounded-full border border-error/30 uppercase tracking-widest font-bold spring-transition inline-block mt-2";
+            icon.className = "material-symbols-outlined text-error text-4xl spring-transition";
+            chaosVal.className = "font-headline font-black text-4xl text-error spring-transition tracking-tighter";
+            modeBonus.className = "text-sm font-headline font-black text-error/90 uppercase tracking-tighter";
+            infoIcon.className = "material-symbols-outlined text-error text-2xl";
+            document.getElementById('card-glow').style.background = 'rgba(255, 110, 132, 0.15)';
+        } else {
+            infoBox.className = "flex gap-4 p-5 bg-primary/10 rounded-2xl border border-primary/20 items-center spring-transition";
+            badge.className = "bg-primary/20 text-primary font-label text-[10px] px-3 py-1 rounded-full border border-primary/30 uppercase tracking-widest font-bold spring-transition inline-block mt-2";
+            icon.className = "material-symbols-outlined text-primary text-4xl spring-transition";
+            chaosVal.className = "font-headline font-black text-4xl text-primary spring-transition tracking-tighter";
+            modeBonus.className = "text-sm font-headline font-black text-primary/90 uppercase tracking-tighter";
+            infoIcon.className = "material-symbols-outlined text-primary text-2xl";
+            document.getElementById('card-glow').style.background = 'rgba(204, 151, 255, 0.15)';
+        }
+      }
+
+      // Initializing default state
+      setLevel('hardcore');
+    </script>
+</body></html>

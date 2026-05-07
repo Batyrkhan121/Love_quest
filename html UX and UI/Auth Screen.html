@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&amp;family=Onest:wght@400;500;700&amp;family=Geist+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error-container": "#ffb2b9",
+                        "on-primary-fixed-variant": "#430076",
+                        "outline": "#777575",
+                        "on-primary-container": "#360061",
+                        "on-tertiary-fixed-variant": "#711227",
+                        "secondary-dim": "#f271b5",
+                        "on-tertiary-container": "#570018",
+                        "secondary-fixed-dim": "#ffabd1",
+                        "surface": "#0e0e0e",
+                        "surface-bright": "#2c2c2c",
+                        "secondary-fixed": "#ffc0db",
+                        "error-container": "#a70138",
+                        "inverse-on-surface": "#565554",
+                        "tertiary": "#ff95a0",
+                        "secondary": "#f673b7",
+                        "on-background": "#ffffff",
+                        "error-dim": "#d73357",
+                        "on-error": "#490013",
+                        "surface-tint": "#cc97ff",
+                        "surface-container-low": "#131313",
+                        "tertiary-dim": "#f47786",
+                        "primary-fixed": "#c284ff",
+                        "primary-fixed-dim": "#b971ff",
+                        "surface-container": "#1a1919",
+                        "on-secondary-fixed-variant": "#922164",
+                        "tertiary-fixed-dim": "#fa7c8b",
+                        "inverse-primary": "#842cd3",
+                        "on-secondary": "#4a002f",
+                        "on-surface": "#ffffff",
+                        "secondary-container": "#85145a",
+                        "on-surface-variant": "#adaaaa",
+                        "on-primary-fixed": "#000000",
+                        "primary": "#cc97ff",
+                        "on-secondary-fixed": "#690045",
+                        "surface-dim": "#0e0e0e",
+                        "tertiary-fixed": "#ff909c",
+                        "surface-variant": "#262626",
+                        "error": "#ff6e84",
+                        "on-tertiary-fixed": "#39000d",
+                        "primary-container": "#c284ff",
+                        "outline-variant": "#494847",
+                        "on-primary": "#47007c",
+                        "background": "#0e0e0e",
+                        "surface-container-high": "#201f1f",
+                        "on-tertiary": "#680921",
+                        "tg-blue": "#0088cc",
+                        "tg-glow": "#229ED9"
+                    },
+                    fontFamily: {
+                        "headline": ["Unbounded", "cursive"],
+                        "body": ["Onest", "sans-serif"],
+                        "label": ["Onest", "sans-serif"],
+                        "mono": ["Geist Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'spin-slow': 'spin 3s linear infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 0.8, filter: 'blur(10px)' },
+                            '50%': { opacity: 1, filter: 'blur(20px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luv-motion-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(73, 72, 71, 0.15) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .glass-card {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(73, 72, 71, 0.2);
+        }
+        .pulse-pink {
+            box-shadow: 0 0 15px #f673b7;
+        }
+        .tg-electric-glow {
+            box-shadow: 0 0 30px rgba(34, 158, 217, 0.4);
+        }
+        .tg-electric-glow:hover {
+            box-shadow: 0 0 50px rgba(34, 158, 217, 0.7);
+        }
+        .loader-overlay {
+            display: none;
+            background: rgba(14, 14, 14, 0.95);
+            backdrop-filter: blur(12px);
+        }
+        .loader-active .loader-overlay {
+            display: flex;
+        }
+        .data-stream {
+            mask-image: linear-gradient(to bottom, transparent, black, transparent);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-hidden">
+<!-- Luv-Motion Background Layer -->
+<div class="fixed inset-0 luv-motion-bg pointer-events-none z-0">
+<div class="absolute top-1/4 left-10 text-secondary/10 transform -rotate-12 scale-150">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="absolute bottom-1/3 right-20 text-primary/10 transform rotate-45 scale-125">
+<span class="material-symbols-outlined text-9xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-20">
+<div class="absolute top-20 left-[15%] w-4 h-4 rounded-full bg-secondary blur-xl"></div>
+<div class="absolute bottom-40 right-[10%] w-8 h-8 rounded-full bg-primary blur-2xl"></div>
+<div class="absolute top-1/3 right-[25%] w-6 h-6 rounded-full bg-tertiary blur-xl"></div>
+</div>
+</div>
+<!-- Content Wrapper -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
+<!-- Logo Section -->
+<div class="mb-12 flex flex-col items-center space-y-4">
+<div class="flex items-center space-x-2">
+<span class="font-headline font-black text-3xl md:text-5xl tracking-tighter text-on-surface uppercase">DATE QUEST</span>
+<div class="w-3 h-3 md:w-4 md:h-4 bg-secondary rounded-full pulse-pink animate-pulse"></div>
+</div>
+<div class="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+</div>
+<!-- Hero Text -->
+<div class="max-w-2xl text-center mb-16">
+<h1 class="font-headline font-black text-4xl md:text-6xl lg:text-7xl leading-tight tracking-[-0.05em] uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-on-surface-variant">
+                ТВОЙ ПЕРВЫЙ КВЕСТ НАЧИНАЕТСЯ ЗДЕСЬ.
+            </h1>
+</div>
+<!-- Auth Bento Group -->
+<div class="w-full max-w-md space-y-6">
+<!-- Telegram Auth Button (Primary Priority) -->
+<button class="w-full glass-card group relative overflow-hidden flex flex-col p-6 rounded-lg border border-tg-glow/30 tg-electric-glow transition-all duration-500 scale-[1.02] bg-tg-glow/5" onclick="startLoading()">
+<div class="flex items-center justify-between w-full mb-2">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 flex items-center justify-center bg-tg-glow rounded-full shadow-lg shadow-tg-glow/40">
+<span class="material-symbols-outlined text-white text-2xl" style="font-variation-settings: 'FILL' 1;">send</span>
+</div>
+<div class="flex flex-col items-start">
+<span class="font-headline font-bold text-base text-on-surface">TELEGRAM LINK</span>
+<span class="font-body text-[10px] text-on-surface-variant uppercase tracking-widest">Direct Squad Access</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-tg-glow group-hover:translate-x-2 transition-transform">arrow_forward_ios</span>
+</div>
+<div class="mt-2 pt-2 border-t border-tg-glow/20 flex items-center space-x-2">
+<span class="flex h-2 w-2 rounded-full bg-tg-glow animate-ping"></span>
+<span class="font-mono text-[9px] text-tg-glow font-bold tracking-[0.15em] uppercase">RECOMMENDED FOR SQUAD MODE</span>
+</div>
+<div class="absolute inset-0 bg-tg-glow/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<!-- Google Auth Button (Secondary) -->
+<button class="w-full glass-card group relative overflow-hidden flex items-center justify-between p-6 rounded-lg border border-outline-variant/10 hover:border-primary/40 transition-all duration-300 opacity-80 hover:opacity-100" onclick="startLoading()">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 flex items-center justify-center bg-white rounded-full">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWGV2Vgm6vmcCxjy8OqQOQaIFawYYxxcCXPq-y2m59P_gjqUP8GA4w0k8urgO8D5QNjjWfUiOLJdh5TYkFw0A2q7dE3EmMIOd-V6vNS7WwKLfJe84sYQpmLFn3p1xcKotD1Y6hq_gaSrQ-BgX8npd2UShbDB3c5NeoMWM5MNAQFBiF0i_nK1bO2BYV6G2rFYB8cUxVXYBxpO9i18lkylCeujBvGTzdb2x3HMv-Y80ygdij1y4CEOCXXV7C46wyHoBQqsnynaDrtvgR"/>
+</div>
+<div class="flex flex-col items-start">
+<span class="font-headline font-bold text-sm text-on-surface">GOOGLE LOGIN</span>
+<span class="font-body text-xs text-on-surface-variant uppercase tracking-widest">Fast Secure Sync</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<!-- Secondary Terms Info -->
+<div class="pt-8 text-center">
+<p class="font-body text-[10px] md:text-xs text-on-surface-variant uppercase tracking-[0.2em] leading-relaxed">
+                    By entering the arena, you agree to our <br/>
+<a class="text-primary hover:text-primary-fixed underline underline-offset-4 decoration-primary/30 transition-colors" href="#">Digital Soul Treaty</a> &amp; <a class="text-primary hover:text-primary-fixed underline underline-offset-4 decoration-primary/30 transition-colors" href="#">Privacy Protocol</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Interactive Loader Overlay -->
+<div class="loader-overlay fixed inset-0 z-[100] flex-col items-center justify-center space-y-12" id="loader">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Pulsing Rings -->
+<div class="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
+<div class="absolute inset-2 border-2 border-secondary/30 rounded-full animate-spin-slow"></div>
+<div class="absolute inset-0 border-t-4 border-primary rounded-full animate-spin"></div>
+<div class="flex flex-col items-center animate-pulse">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-headline text-xs font-black mt-2 tracking-tighter">LINKING</span>
+</div>
+</div>
+<div class="w-full max-w-xs space-y-4 px-6">
+<div class="flex flex-col items-center space-y-1">
+<h3 class="font-mono text-sm text-primary tracking-widest uppercase animate-pulse">Establishing Neural Link</h3>
+<p class="font-mono text-[10px] text-on-surface-variant/60 data-stream-text">Syncing protocols...</p>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden border border-outline-variant/10">
+<div class="h-full w-0 bg-gradient-to-r from-primary via-secondary to-tertiary transition-all duration-300 ease-out" id="progress-bar"></div>
+</div>
+<div class="flex justify-between font-mono text-[9px] text-on-surface-variant uppercase tracking-tighter">
+<span>Core: V4.2</span>
+<span id="progress-text">0%</span>
+</div>
+</div>
+</div>
+<!-- Decorative Brutalist Elements -->
+<div class="fixed top-10 right-10 hidden lg:block z-0">
+<div class="flex flex-col items-end space-y-1">
+<span class="font-headline font-black text-[10rem] leading-none text-white/5 select-none">01</span>
+<div class="h-0.5 w-64 bg-outline-variant/20"></div>
+<span class="font-label font-bold text-xs text-on-surface-variant tracking-[0.5em] uppercase">Phase: Identification</span>
+</div>
+</div>
+<div class="fixed bottom-10 left-10 hidden lg:block z-0">
+<div class="flex flex-col items-start space-y-2">
+<div class="flex space-x-2">
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-secondary"></div>
+<div class="w-2 h-2 bg-tertiary"></div>
+</div>
+<span class="font-label text-[10px] text-on-surface-variant tracking-[0.3em] uppercase max-w-[140px] leading-tight">
+                Establishing neural link to Quest-Network v4.2
+            </span>
+</div>
+</div>
+<script>
+        function startLoading() {
+            const body = document.body;
+            const loader = document.getElementById('loader');
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('progress-text');
+            const statusText = document.querySelector('.data-stream-text');
+            
+            body.classList.add('loader-active');
+            
+            let progress = 0;
+            const statuses = [
+                "Encrypting soul data...",
+                "Bypassing firewalls...",
+                "Optimizing match engine...",
+                "Initializing squad mode...",
+                "Quest-Network ready."
+            ];
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 8;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                }
+                
+                bar.style.width = progress + '%';
+                text.innerText = Math.floor(progress) + '%';
+                
+                const statusIndex = Math.floor((progress / 100) * (statuses.length - 1));
+                statusText.innerText = statuses[statusIndex];
+            }, 150);
+        }
+    </script>
+</body></html>

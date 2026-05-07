@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DATE QUEST | Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&amp;family=Onest:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed-variant": "#430076",
+                        "primary-fixed": "#c284ff",
+                        "on-primary-container": "#360061",
+                        "surface-tint": "#cc97ff",
+                        "secondary-fixed": "#ffc0db",
+                        "secondary-container": "#85145a",
+                        "primary-container": "#c284ff",
+                        "on-tertiary-container": "#570018",
+                        "on-secondary": "#4a002f",
+                        "outline": "#777575",
+                        "on-primary": "#47007c",
+                        "tertiary-fixed-dim": "#fa7c8b",
+                        "on-tertiary-fixed-variant": "#711227",
+                        "on-background": "#ffffff",
+                        "primary-dim": "#9c48ea",
+                        "primary": "#cc97ff",
+                        "surface-variant": "#262626",
+                        "error": "#ff6e84",
+                        "secondary": "#f673b7",
+                        "on-error": "#490013",
+                        "surface-container-low": "#131313",
+                        "error-container": "#a70138",
+                        "on-surface-variant": "#adaaaa",
+                        "error-dim": "#d73357",
+                        "secondary-fixed-dim": "#ffabd1",
+                        "primary-fixed-dim": "#b971ff",
+                        "surface-dim": "#0e0e0e",
+                        "on-secondary-fixed": "#690045",
+                        "on-tertiary": "#680921",
+                        "inverse-primary": "#842cd3",
+                        "background": "#0e0e0e",
+                        "tertiary": "#ff95a0",
+                        "on-secondary-fixed-variant": "#922164",
+                        "surface-container-highest": "#262626",
+                        "tertiary-fixed": "#ff909c",
+                        "on-primary-fixed": "#000000",
+                        "outline-variant": "#494847",
+                        "on-error-container": "#ffb2b9",
+                        "on-surface": "#ffffff",
+                        "surface-bright": "#2c2c2c",
+                        "surface-container-lowest": "#000000",
+                        "surface": "#0e0e0e",
+                        "tertiary-container": "#fe7e8e",
+                        "inverse-on-surface": "#565554",
+                        "tertiary-dim": "#f47786",
+                        "secondary-dim": "#f271b5",
+                        "on-secondary-container": "#ffbeda",
+                        "inverse-surface": "#fcf8f8",
+                        "surface-container-high": "#201f1f",
+                        "on-tertiary-fixed": "#39000d",
+                        "surface-container": "#1a1919"
+                    },
+                    fontFamily: {
+                        "headline": ["Unbounded", "cursive"],
+                        "body": ["Onest", "sans-serif"],
+                        "label": ["Onest", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #09090b;
+            overflow-x: hidden;
+            font-family: 'Onest', sans-serif;
+        }
+        .mesh-gradient {
+            background: 
+                radial-gradient(at 0% 0%, rgba(204, 151, 255, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(246, 115, 183, 0.1) 0px, transparent 50%);
+        }
+        .dot-grid {
+            background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .crown-glow {
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.4));
+        }
+        @keyframes floating-heart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        .heart-particle {
+            position: absolute;
+            color: #f673b7;
+            pointer-events: none;
+            animation: floating-heart 20s linear infinite;
+        }
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-on-background selection:bg-primary selection:text-on-primary-fixed overflow-y-auto min-h-screen">
+<!-- Background Elements -->
+<div class="fixed inset-0 mesh-gradient pointer-events-none z-0"></div>
+<div class="fixed inset-0 dot-grid pointer-events-none z-0"></div>
+<!-- Floating Hearts -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<span class="heart-particle material-symbols-outlined" style="left: 5%; bottom: -10%; animation-delay: 0s;">favorite</span>
+<span class="heart-particle material-symbols-outlined" style="left: 15%; bottom: -10%; animation-delay: 12s;">favorite</span>
+<span class="heart-particle material-symbols-outlined" style="left: 45%; bottom: -10%; animation-delay: 4s;">favorite</span>
+<span class="heart-particle material-symbols-outlined" style="left: 65%; bottom: -10%; animation-delay: 16s;">favorite</span>
+<span class="heart-particle material-symbols-outlined" style="left: 85%; bottom: -10%; animation-delay: 8s;">favorite</span>
+</div>
+<!-- Premium Desktop Header -->
+<header class="fixed top-0 left-0 w-full border-b border-white/5 bg-zinc-950/80 backdrop-blur-2xl z-50 py-4 px-8 flex justify-between items-center">
+<div class="flex items-center gap-12">
+<div class="text-2xl font-black italic text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 font-['Unbounded'] tracking-tighter">
+            DATE QUEST
+        </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-zinc-400 hover:text-white transition-colors font-headline text-xs font-bold tracking-widest uppercase" href="#">Explore</a>
+<a class="text-zinc-400 hover:text-white transition-colors font-headline text-xs font-bold tracking-widest uppercase" href="#">Challenges</a>
+<a class="text-primary font-headline text-xs font-bold tracking-widest uppercase border-b-2 border-primary pb-1" href="#">Leaderboard</a>
+<a class="text-zinc-400 hover:text-white transition-colors font-headline text-xs font-bold tracking-widest uppercase" href="#">Community</a>
+</nav>
+</div>
+<div class="flex gap-6 items-center">
+<button class="text-zinc-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-zinc-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<div class="w-px h-6 bg-white/10 mx-2"></div>
+<button class="flex items-center gap-3 group">
+<span class="text-sm font-bold text-zinc-300 group-hover:text-white transition-colors">Luna_Quest</span>
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0YehBZQklA6a3vglHWKCX3ZaNlDqk6M96AxvMnQ0dzOgbILUr9r_VF_s5N7ZFZ46lPL3KrxWG9ABa0Frm_-XILJf0n9kMrfZEf6qmzYL5-zLUJog4yF6mEFAPRBjRGZIPBmdI97gv6SQ7ywJve5q6skaD_37Nmnu0vi2Fn3c9WJePfbb_oZeoCI-iizuswabPldn_vvVo9UCToOe2pQBXFC2QDIreoEuTbCS5Fb71mXGMPn61aGEgr6MKvxjPXFhrM0wuVTn3WWxA"/>
+</div>
+</button>
+</div>
+</header>
+<main class="relative z-10 pt-32 pb-32 px-8 max-w-[1600px] mx-auto">
+<!-- Dashboard Header -->
+<div class="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<h1 class="font-headline font-black text-5xl md:text-6xl text-white tracking-tighter mb-4 uppercase">
+                The Hall of <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Boldness</span>
+</h1>
+<p class="font-body text-zinc-400 text-xl max-w-2xl leading-relaxed">
+                Celebrating the most fearless explorers in the Date Quest universe. Where will you stand in the next reset?
+            </p>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-4">
+<!-- Localization Filter -->
+<div class="bg-surface-container-high/20 backdrop-blur-md p-1.5 rounded-full border border-white/10 flex gap-1">
+<button class="px-5 py-2.5 rounded-full bg-white/10 text-white font-headline text-[10px] font-black tracking-widest uppercase transition-all hover:bg-white/20">Global</button>
+<button class="px-5 py-2.5 rounded-full text-zinc-500 font-headline text-[10px] font-black tracking-widest uppercase transition-all hover:text-white hover:bg-white/5">Astana</button>
+<button class="px-5 py-2.5 rounded-full text-zinc-500 font-headline text-[10px] font-black tracking-widest uppercase transition-all hover:text-white hover:bg-white/5">My Uni</button>
+</div>
+<!-- Categories -->
+<div class="bg-surface-container-high/20 backdrop-blur-md p-1.5 rounded-full border border-white/10 flex gap-2">
+<button class="flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-on-primary-fixed font-headline text-sm font-bold shadow-2xl shadow-primary/40 transition-all">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                    THE BOLDEST
+                </button>
+<button class="flex items-center gap-2 px-8 py-3 rounded-full text-zinc-400 hover:text-white hover:bg-white/5 font-headline text-sm font-bold transition-all">
+<span class="material-symbols-outlined text-lg">group</span>
+                    PARTY MASTERS
+                </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-12 items-start">
+<!-- Left: Leaderboard Podium -->
+<section class="xl:col-span-5 flex flex-col items-center">
+<div class="flex items-end justify-center gap-4 md:gap-8 w-full">
+<!-- Rank 2 -->
+<div class="flex flex-col items-center group flex-1 max-w-[180px]">
+<div class="relative mb-4 cursor-pointer" onclick="document.getElementById('profile-overlay-alex').classList.remove('hidden')">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-zinc-400 p-1 bg-zinc-950 overflow-hidden shadow-[0_0_30px_rgba(161,161,170,0.2)] hover:scale-105 transition-transform duration-300">
+<img alt="Silver" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN5h_IoD9zvPUiD8laY5bL9iw6k8u8njV2nQGhjkVcQteB6_jkKTYlNsjZFSbpM4CC4JenTW7U03lL8FOMAz9m2fuSgumtrOARM7usEddfvvDumBxOfk23g4wygwFGAweVevx-_Ny7zUS765fXEY_DXKAU1rMlq3oAEUCCPzCp5goGbO5ij6Jj9nKNSp1j2ki6YPSG3wEQQymRHBLvShzvAYNR2L0xS8yvU6bkJZ_kLfaUkdAtXVKBoYYir3EMF4cMjLND6_vFzg0Y"/>
+</div>
+<div class="absolute -top-6 left-1/2 -translate-x-1/2">
+<svg class="crown-glow" fill="none" height="30" viewbox="0 0 40 30" width="40"><path d="M20 5L28 15L35 10L32 25H8L5 10L12 15L20 5Z" fill="#A1A1AA"></path></svg>
+</div>
+</div>
+<h3 class="font-headline font-bold text-lg text-white">Alex_V</h3>
+<p class="font-headline font-black text-zinc-500 text-sm">12,450 XP</p>
+<div class="mt-6 w-full h-32 bg-zinc-900/40 rounded-t-2xl border-x border-t border-white/5 flex items-center justify-center">
+<span class="font-headline font-black text-4xl text-zinc-700/30">2</span>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="flex flex-col items-center group z-10 flex-1 max-w-[220px]">
+<div class="relative mb-6 cursor-pointer" onclick="document.getElementById('profile-overlay-luna').classList.remove('hidden')">
+<div class="w-32 h-32 md:w-44 md:h-44 rounded-full border-4 border-primary p-1 bg-zinc-950 overflow-hidden shadow-[0_0_60px_rgba(204,151,255,0.4)] transform hover:scale-105 transition-transform duration-500">
+<img alt="Gold" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0YehBZQklA6a3vglHWKCX3ZaNlDqk6M96AxvMnQ0dzOgbILUr9r_VF_s5N7ZFZ46lPL3KrxWG9ABa0Frm_-XILJf0n9kMrfZEf6qmzYL5-zLUJog4yF6mEFAPRBjRGZIPBmdI97gv6SQ7ywJve5q6skaD_37Nmnu0vi2Fn3c9WJePfbb_oZeoCI-iizuswabPldn_vvVo9UCToOe2pQBXFC2QDIreoEuTbCS5Fb71mXGMPn61aGEgr6MKvxjPXFhrM0wuVTn3WWxA"/>
+</div>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2">
+<svg class="crown-glow" fill="none" height="50" viewbox="0 0 60 40" width="70"><path d="M30 5L42 20L55 12L50 35H10L5 12L18 20L30 5Z" fill="#FFD700"></path></svg>
+</div>
+</div>
+<h3 class="font-headline font-bold text-2xl md:text-3xl text-white tracking-tighter">Luna_Quest</h3>
+<p class="font-headline font-black text-primary text-xl">18,920 XP</p>
+<div class="mt-8 w-full h-48 bg-gradient-to-b from-primary/10 to-transparent rounded-t-3xl border-x border-t border-primary/20 flex items-center justify-center">
+<span class="font-headline font-black text-8xl text-primary/20">1</span>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex flex-col items-center group flex-1 max-w-[180px]">
+<div class="relative mb-4 cursor-pointer" onclick="document.getElementById('profile-overlay-kai').classList.remove('hidden')">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-amber-800/60 p-1 bg-zinc-950 overflow-hidden shadow-[0_0_30px_rgba(180,83,9,0.15)] hover:scale-105 transition-transform duration-300">
+<img alt="Bronze" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCpvgaiHtoVLdcIY4-mirCbgAuebttJbr_IAkWj6GFGlzI4BuDfNoE4aKHFimpBAhiIabYN6EaUE4NbUEXlJwZyMtHMhu6GYrb_6KHeV-PSg_3zkS43xWha3JcEScuDQjay0jgPFRB90C4MfUfH3RcFC8lT38I-BrqE2LPr9Git6DcV8ofsB3f4uM-D4iNJ-M_TdQkkRyXNDYTscPWLL6jBsWNweHNm1yzUhN8Fca9GUef3RZQ_-kSXlFNcafK-TEfPtNPP9V405Fj"/>
+</div>
+<div class="absolute -top-6 left-1/2 -translate-x-1/2">
+<svg class="crown-glow" fill="none" height="30" viewbox="0 0 40 30" width="40"><path d="M20 5L28 15L35 10L32 25H8L5 10L12 15L20 5Z" fill="#B45309"></path></svg>
+</div>
+</div>
+<h3 class="font-headline font-bold text-lg text-white">Kai_99</h3>
+<p class="font-headline font-black text-amber-700/60 text-sm">11,200 XP</p>
+<div class="mt-6 w-full h-24 bg-zinc-900/40 rounded-t-2xl border-x border-t border-white/5 flex items-center justify-center">
+<span class="font-headline font-black text-4xl text-amber-700/10">3</span>
+</div>
+</div>
+</div>
+<!-- CTA Below Podium -->
+<div class="mt-16 w-full max-w-md text-center">
+<button class="relative group w-full">
+<div class="absolute inset-0 bg-primary blur-3xl opacity-20 group-hover:opacity-50 transition-all duration-500 animate-pulse"></div>
+<div class="relative bg-primary text-on-primary-fixed w-full py-8 rounded-2xl font-headline font-black text-2xl tracking-tighter shadow-2xl hover:scale-[1.02] transition-all">
+                        BURST INTO THE QUEST ⚡
+                    </div>
+</button>
+<p class="mt-6 font-body text-zinc-500 text-sm uppercase tracking-[0.2em]">Reset in: 2d 14h 32m</p>
+</div>
+</section>
+<!-- Right: Bento Grid of Stats & Highlights -->
+<section class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Elite Performance Card -->
+<div class="bg-zinc-900/40 p-10 rounded-3xl border border-white/5 hover:border-primary/20 transition-all duration-500 group relative overflow-hidden h-[320px]">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-all"></div>
+<div class="relative h-full flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline font-bold text-zinc-500 text-xs tracking-widest uppercase">Weekly Spotlight</span>
+</div>
+<h4 class="font-headline font-black text-3xl mb-4 text-white uppercase leading-tight">LUNA'S STREAK</h4>
+<p class="font-body text-zinc-400 text-lg leading-relaxed max-w-[80%]">Completed 45 bold quests this week with a perfect success rate.</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="bg-primary/5 border border-primary/10 px-6 py-3 rounded-xl">
+<span class="block font-headline font-black text-primary text-2xl">45</span>
+<span class="block text-[10px] uppercase font-black text-primary/50 tracking-widest">Quests</span>
+</div>
+<div class="bg-white/5 border border-white/10 px-6 py-3 rounded-xl">
+<span class="block font-headline font-black text-white text-2xl">18.9k</span>
+<span class="block text-[10px] uppercase font-black text-zinc-600 tracking-widest">Points</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Personal Progress Card -->
+<div class="bg-gradient-to-br from-zinc-900/80 to-zinc-950 p-10 rounded-3xl border border-white/5 hover:border-secondary/20 transition-all duration-500 group relative overflow-hidden h-[320px]">
+<div class="relative h-full flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-headline font-bold text-xs text-secondary uppercase tracking-[0.2em]">Next Level</span>
+</div>
+<h4 class="font-headline font-black text-3xl text-white mb-4 uppercase">DIAMOND HEART</h4>
+<p class="font-body text-zinc-400 text-lg leading-relaxed">Earn 500 more XP to unlock the exclusive profile halo effect.</p>
+</div>
+<div class="w-full">
+<div class="flex justify-between mb-4 font-headline font-bold text-xs text-zinc-500 uppercase">
+<span>Current: 2,500</span>
+<span class="text-secondary">Target: 3,000</span>
+</div>
+<div class="w-full bg-zinc-800 h-3 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-secondary h-full w-[70%] group-hover:w-[75%] transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Worldwide Reach -->
+<div class="md:col-span-2 bg-zinc-900/40 p-10 rounded-3xl border border-white/5 hover:border-white/10 transition-all duration-500 group flex flex-col lg:flex-row gap-10 items-center overflow-hidden">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-zinc-400">public</span>
+<span class="font-headline font-bold text-xs text-zinc-500 uppercase tracking-widest">Community Activity</span>
+</div>
+<h4 class="font-headline font-black text-4xl text-white mb-6 uppercase tracking-tight">WORLDWIDE REACH</h4>
+<p class="font-body text-zinc-400 text-xl leading-relaxed max-w-xl">
+                        Join <span class="text-white font-bold">4,289</span> other questors currently competing in "The Neon Night" challenge across 12 cities.
+                    </p>
+<button class="mt-8 bg-white text-zinc-950 px-10 py-4 rounded-full font-headline font-black text-sm hover:bg-primary transition-colors uppercase tracking-widest">
+                        Join Global Quest
+                    </button>
+</div>
+<div class="w-full lg:w-64 aspect-square rounded-3xl bg-zinc-950/80 border border-white/5 p-8 flex flex-col items-center justify-center relative">
+<div class="absolute inset-0 bg-primary/5 blur-3xl rounded-full"></div>
+<span class="relative block font-headline font-black text-6xl text-white">#12</span>
+<span class="relative block text-xs uppercase font-black text-zinc-500 mt-4 tracking-[0.3em]">Global Rank</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Sticky User Rank Bar -->
+<div class="fixed bottom-0 left-0 w-full z-[60] px-4 pb-4 md:px-8 md:pb-8">
+<div class="max-w-[1600px] mx-auto bg-zinc-950/90 backdrop-blur-3xl border border-white/10 rounded-2xl p-4 md:p-6 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] flex items-center justify-between gap-6 overflow-hidden relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-zinc-800">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[85%]"></div>
+</div>
+<div class="flex items-center gap-4">
+<div class="font-headline font-black text-2xl md:text-3xl text-zinc-500 tracking-tighter">#114</div>
+<div class="w-12 h-12 md:w-16 md:h-16 rounded-full border-2 border-primary/40 p-0.5 bg-zinc-900">
+<img alt="User" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0YehBZQklA6a3vglHWKCX3ZaNlDqk6M96AxvMnQ0dzOgbILUr9r_VF_s5N7ZFZ46lPL3KrxWG9ABa0Frm_-XILJf0n9kMrfZEf6qmzYL5-zLUJog4yF6mEFAPRBjRGZIPBmdI97gv6SQ7ywJve5q6skaD_37Nmnu0vi2Fn3c9WJePfbb_oZeoCI-iizuswabPldn_vvVo9UCToOe2pQBXFC2QDIreoEuTbCS5Fb71mXGMPn61aGEgr6MKvxjPXFhrM0wuVTn3WWxA"/>
+</div>
+<div>
+<h6 class="font-headline font-bold text-white text-lg">Luna_Quest</h6>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-[10px] font-black uppercase text-zinc-400 tracking-widest">8,420 XP</span>
+</div>
+</div>
+</div>
+<div class="hidden md:flex flex-col items-end gap-1 flex-1 max-w-sm">
+<div class="flex justify-between w-full font-headline font-bold text-[10px] text-zinc-500 uppercase tracking-widest">
+<span>Next Milestone: Top 100</span>
+<span class="text-primary">+1,200 XP to Go</span>
+</div>
+<div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%] shadow-[0_0_15px_rgba(204,151,255,0.5)]"></div>
+</div>
+</div>
+<button class="bg-white text-zinc-950 px-6 py-3 rounded-xl font-headline font-black text-xs uppercase tracking-widest hover:bg-primary transition-colors shrink-0">
+            Rank Up
+        </button>
+</div>
+</div>
+<!-- Mini Profile Overlay (Sample: Luna) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-6 hidden" id="profile-overlay-luna">
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative glass-overlay w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-300">
+<div class="absolute top-6 right-6 z-10">
+<button class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors" onclick="document.getElementById('profile-overlay-luna').classList.add('hidden')">
+<span class="material-symbols-outlined text-white">close</span>
+</button>
+</div>
+<div class="h-40 bg-gradient-to-br from-primary/30 to-secondary/30 relative">
+<div class="absolute -bottom-12 left-1/2 -translate-x-1/2">
+<div class="w-32 h-32 rounded-full border-4 border-zinc-900 p-1 bg-zinc-950 shadow-2xl">
+<img alt="Luna" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0YehBZQklA6a3vglHWKCX3ZaNlDqk6M96AxvMnQ0dzOgbILUr9r_VF_s5N7ZFZ46lPL3KrxWG9ABa0Frm_-XILJf0n9kMrfZEf6qmzYL5-zLUJog4yF6mEFAPRBjRGZIPBmdI97gv6SQ7ywJve5q6skaD_37Nmnu0vi2Fn3c9WJePfbb_oZeoCI-iizuswabPldn_vvVo9UCToOe2pQBXFC2QDIreoEuTbCS5Fb71mXGMPn61aGEgr6MKvxjPXFhrM0wuVTn3WWxA"/>
+</div>
+</div>
+</div>
+<div class="pt-16 pb-10 px-8 text-center">
+<h2 class="font-headline font-black text-3xl text-white tracking-tighter uppercase mb-1">Luna_Quest</h2>
+<p class="font-headline font-bold text-xs text-primary uppercase tracking-[0.3em] mb-8">Legendary Pioneer</p>
+<div class="bg-white/5 rounded-2xl p-4 mb-8">
+<span class="block text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Favorite Cringe Level</span>
+<span class="font-headline font-bold text-lg text-secondary uppercase italic">Hardcore</span>
+</div>
+<div class="mb-10">
+<h4 class="font-headline font-black text-[10px] text-zinc-500 uppercase tracking-widest mb-6">Top Achievements</h4>
+<div class="flex justify-center gap-6">
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center text-yellow-500 border border-white/5 hover:border-yellow-500/50 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<span class="text-[9px] font-black text-zinc-400 uppercase tracking-tighter">First Spark</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center text-blue-400 border border-white/5 hover:border-blue-400/50 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="text-[9px] font-black text-zinc-400 uppercase tracking-tighter">No Regrets</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center text-pink-500 border border-white/5 hover:border-pink-500/50 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="text-[9px] font-black text-zinc-400 uppercase tracking-tighter">Heart Breaker</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-secondary py-5 rounded-2xl font-headline font-black text-on-primary-fixed uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">
+                Challenge Luna
+            </button>
+</div>
+</div>
+</div>
+<!-- Sample Overlays for Alex and Kai (Shared Structure) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-6 hidden" id="profile-overlay-alex">
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative glass-overlay w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl">
+<div class="pt-20 pb-10 px-8 text-center">
+<h2 class="font-headline font-black text-3xl text-white tracking-tighter uppercase mb-1">Alex_V</h2>
+<p class="font-headline font-bold text-xs text-zinc-400 uppercase tracking-[0.3em] mb-8">Elite Strategist</p>
+<button class="text-zinc-500 font-headline font-bold text-[10px] uppercase tracking-widest" onclick="document.getElementById('profile-overlay-alex').classList.add('hidden')">Close Profile</button>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-6 hidden" id="profile-overlay-kai">
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative glass-overlay w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl">
+<div class="pt-20 pb-10 px-8 text-center">
+<h2 class="font-headline font-black text-3xl text-white tracking-tighter uppercase mb-1">Kai_99</h2>
+<p class="font-headline font-bold text-xs text-amber-600 uppercase tracking-[0.3em] mb-8">Rising Star</p>
+<button class="text-zinc-500 font-headline font-bold text-[10px] uppercase tracking-widest" onclick="document.getElementById('profile-overlay-kai').classList.add('hidden')">Close Profile</button>
+</div>
+</div>
+</div>
+<!-- Premium Footer -->
+<footer class="border-t border-white/5 py-12 px-8 mb-32 relative z-10">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-xl font-black italic text-zinc-600 font-['Unbounded']">DATE QUEST</div>
+<div class="flex gap-10 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
+<a class="hover:text-white transition-colors" href="#">Privacy</a>
+<a class="hover:text-white transition-colors" href="#">Terms</a>
+<a class="hover:text-white transition-colors" href="#">Contact</a>
+<a class="hover:text-white transition-colors" href="#">Safety</a>
+</div>
+<div class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest">
+            © 2024 Date Quest International. All Rights Reserved.
+        </div>
+</div>
+</footer>
+</body></html>

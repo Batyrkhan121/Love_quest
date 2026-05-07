@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800;900&amp;family=Onest:wght@400;500;700&amp;family=Space+Grotesk:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffb2b9",
+              "secondary-dim": "#f271b5",
+              "on-surface-variant": "#adaaaa",
+              "error-dim": "#d73357",
+              "surface-container-lowest": "#000000",
+              "on-surface": "#ffffff",
+              "surface": "#0e0e0e",
+              "inverse-surface": "#fcf8f8",
+              "on-secondary-container": "#ffbeda",
+              "on-primary-fixed-variant": "#430076",
+              "surface-container-low": "#131313",
+              "surface-container": "#1a1919",
+              "tertiary-container": "#fe7e8e",
+              "surface-container-high": "#201f1f",
+              "primary-fixed": "#c284ff",
+              "surface-variant": "#262626",
+              "tertiary": "#ff95a0",
+              "tertiary-fixed": "#ff909c",
+              "on-primary-fixed": "#000000",
+              "surface-bright": "#2c2c2c",
+              "surface-tint": "#cc97ff",
+              "error": "#ff6e84",
+              "primary-container": "#c284ff",
+              "on-primary": "#47007c",
+              "primary-dim": "#9c48ea",
+              "on-tertiary-fixed-variant": "#711227",
+              "primary": "#cc97ff",
+              "on-secondary": "#4a002f",
+              "error-container": "#a70138",
+              "surface-dim": "#0e0e0e",
+              "on-secondary-fixed": "#690045",
+              "on-tertiary-container": "#570018",
+              "primary-fixed-dim": "#b971ff",
+              "tertiary-fixed-dim": "#fa7c8b",
+              "on-tertiary": "#680921",
+              "outline-variant": "#494847",
+              "secondary": "#f673b7",
+              "secondary-container": "#85145a",
+              "on-tertiary-fixed": "#39000d",
+              "tertiary-dim": "#f47786",
+              "surface-container-highest": "#262626",
+              "on-secondary-fixed-variant": "#922164",
+              "inverse-on-surface": "#565554",
+              "secondary-fixed": "#ffc0db",
+              "background": "#0e0e0e",
+              "outline": "#777575",
+              "inverse-primary": "#842cd3",
+              "on-background": "#ffffff",
+              "on-error": "#490013",
+              "secondary-fixed-dim": "#ffabd1",
+              "on-primary-container": "#360061"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk", "Unbounded"],
+              "body": ["Onest", "Plus Jakarta Sans"],
+              "label": ["Onest", "Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "9999px", "lg": "9999px", "xl": "9999px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glassmorphism-card {
+            background: rgba(38, 38, 38, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .halo-ring {
+            box-shadow: 0 0 100px 20px rgba(246, 115, 183, 0.2), inset 0 0 60px 10px rgba(246, 115, 183, 0.1);
+        }
+        .dot-grid {
+            background-image: radial-gradient(rgba(204, 151, 255, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .luv-motion {
+            filter: blur(40px);
+            opacity: 0.15;
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 15px rgba(246, 115, 183, 0.6);
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #494847;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body min-h-screen relative flex flex-col overflow-x-hidden">
+<!-- Luv-Motion Background Elements (Static) -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="dot-grid absolute inset-0 opacity-30"></div>
+<div class="luv-motion absolute -top-20 -left-20 w-96 h-96 bg-secondary-container rounded-full"></div>
+<div class="luv-motion absolute top-1/2 -right-20 w-80 h-80 bg-primary-dim rounded-full"></div>
+<div class="luv-motion absolute -bottom-20 left-1/3 w-96 h-96 bg-secondary-dim rounded-full"></div>
+</div>
+<!-- Sticky Header Navigation -->
+<header class="sticky top-0 z-[110] w-full px-4 pt-4 pb-2">
+<nav class="max-w-6xl mx-auto glassmorphism-card rounded-full px-6 py-3 flex items-center justify-between border-white/10">
+<div class="flex items-center gap-2">
+<span class="font-headline font-black text-xl italic tracking-tighter text-primary neon-text-glow">DATE QUEST</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label font-bold text-[10px] tracking-[0.2em] uppercase text-on-surface-variant hover:text-white transition-colors" href="#">Explorer</a>
+<a class="font-label font-bold text-[10px] tracking-[0.2em] uppercase text-on-surface-variant hover:text-white transition-colors" href="#">Vibe Stream</a>
+<a class="font-label font-bold text-[10px] tracking-[0.2em] uppercase text-on-surface-variant hover:text-white transition-colors" href="#">Matches</a>
+<a class="font-label font-bold text-[10px] tracking-[0.2em] uppercase text-primary border-b border-primary pb-0.5" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">notifications</button>
+<div class="h-6 w-[1px] bg-white/10"></div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline font-label font-bold text-xs">Alex_Chaos</span>
+<div class="w-8 h-8 rounded-full border border-primary overflow-hidden bg-surface-container-high p-0.5">
+<img alt="Avatar" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg6rW0Ew2nN8PKCH0nF0lEwVQvh91Lyvk06UyjH_hPk4tn8_o6w72phbGgYmCR2u9G7VBNU-ufQ9NPg9hIomm6eLLuhUL42ZlZk1dRWxaJgLCCnuMYQzqDG_oBv2sDySd94wzaC2h-Cj5ESO407DX9jr-cy2KbYvb_WKlzyxIdwrY9BH-2sbGSeeS3MaErpT4lfQSKodrzW1jpd65JvEX5HEFBwbPz87VXKHqKdqVndqTWw6UAnY8cazncaYdLI9ELsCMsTy6I3J2r"/>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<!-- Scrollable Main Content Area -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-start w-full px-4 py-16 bg-black/80 backdrop-blur-xl">
+<!-- Header Section -->
+<div class="text-center mb-16 relative">
+<h1 class="font-headline font-black text-5xl md:text-7xl tracking-tighter uppercase italic bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary neon-text-glow mb-4">
+            TARGET ACQUIRED!
+        </h1>
+<div class="flex items-center justify-center gap-3">
+<span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-secondary/50"></span>
+<span class="font-label font-bold text-[10px] tracking-[0.4em] text-secondary uppercase">Mission Briefing Active</span>
+<span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-secondary/50"></span>
+</div>
+</div>
+<!-- Match Interaction Zone -->
+<div class="relative flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 mb-20">
+<!-- Central Halo Effect -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full halo-ring opacity-40 z-0"></div>
+<!-- Left Card: User -->
+<div class="glassmorphism-card rounded-[2rem] w-72 md:w-80 aspect-[3/4.2] relative z-10 flex flex-col p-6 group transition-all duration-500 hover:-rotate-2 hover:scale-[1.02]">
+<div class="relative flex-1 overflow-hidden rounded-[1.5rem] border border-white/10 mb-5 bg-surface-container-high">
+<img alt="Avatar for NEON_VIOLET" class="w-full h-full object-cover grayscale contrast-125 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg6rW0Ew2nN8PKCH0nF0lEwVQvh91Lyvk06UyjH_hPk4tn8_o6w72phbGgYmCR2u9G7VBNU-ufQ9NPg9hIomm6eLLuhUL42ZlZk1dRWxaJgLCCnuMYQzqDG_oBv2sDySd94wzaC2h-Cj5ESO407DX9jr-cy2KbYvb_WKlzyxIdwrY9BH-2sbGSeeS3MaErpT4lfQSKodrzW1jpd65JvEX5HEFBwbPz87VXKHqKdqVndqTWw6UAnY8cazncaYdLI9ELsCMsTy6I3J2r"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-[9px] font-label font-bold border border-blue-500/30 uppercase tracking-widest">
+                        [INTROVERT]
+                    </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-white tracking-tight">NEON_VIOLET</h3>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.25em] mt-1">Initiator Agent</p>
+</div>
+</div>
+<!-- Connection Lightning Bolt -->
+<div class="relative z-20 flex items-center justify-center py-4 md:py-0">
+<div class="relative">
+<svg class="text-secondary drop-shadow-[0_0_20px_rgba(246,115,183,1)] animate-pulse" fill="none" height="100" viewbox="0 0 24 24" width="100">
+<path d="M13 3L4 14H11V21L20 10H13V3Z" fill="currentColor"></path>
+</svg>
+</div>
+</div>
+<!-- Right Card: Match -->
+<div class="glassmorphism-card rounded-[2rem] w-72 md:w-80 aspect-[3/4.2] relative z-10 flex flex-col p-6 group transition-all duration-500 hover:rotate-2 hover:scale-[1.02]">
+<div class="relative flex-1 overflow-hidden rounded-[1.5rem] border border-white/10 mb-5 bg-surface-container-high">
+<img alt="Avatar for UNKNOWN AGENT" class="w-full h-full object-cover blur-2xl opacity-40 scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL1SK9Zmr3CgCTgWlfVNNkkoPVK_JZE3jr-146LNWZGUpneCE-qBXvk_0CS1SIH_GjxKRK-y4e1_dMi1hIF1KyOGv0BU2Wrld0dTR1oXDRQWvX0K_nDBRs_2PN73wVZNd_kuih2C1_qNWXjfDZZI75tyqNrNtIp-ApCU1nGWsfsqCUYsXwRNaYo5GxCG2nQrQ3g0DlXf1zkx0bUg_Ixvrmnftjcodvp-rbS10XbMYpBTZQFNNF3K6pW7IC7iKyuFr_QZk9M9L3LQrl"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-7xl text-on-surface-variant/20">help_center</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/20 text-secondary text-[9px] font-label font-bold border border-secondary/30 uppercase tracking-widest">
+                        [EXTROVERT]
+                    </span>
+</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-white tracking-tight">UNKNOWN AGENT</h3>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.25em] mt-1">High Potential Asset</p>
+</div>
+</div>
+</div>
+<!-- Synergy Meter -->
+<div class="flex flex-col items-center mb-16">
+<div class="relative w-28 h-28 mb-4">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-white/5" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary progress-ring__circle" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.8" stroke-dashoffset="5" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline font-black text-2xl text-primary drop-shadow-[0_0_10px_rgba(204,151,255,0.5)]">98</span>
+</div>
+</div>
+<p class="font-label font-bold text-xs tracking-[0.4em] text-on-surface-variant uppercase">98% Synergy Detected</p>
+</div>
+<!-- Action & Timer Section -->
+<div class="flex flex-col items-center gap-10 w-full max-w-sm pb-12">
+<div class="text-center">
+<div class="font-headline font-black text-5xl text-white tracking-[0.2em] mb-2 drop-shadow-sm">00:29</div>
+<p class="font-body text-[11px] text-on-surface-variant max-w-[220px] leading-relaxed mx-auto opacity-80">
+                Accept challenge before the Neural Link expires and signal becomes unstable.
+            </p>
+</div>
+<div class="flex flex-col gap-5 w-full">
+<button class="w-full py-6 rounded-full bg-secondary text-on-secondary font-headline font-black text-sm tracking-[0.2em] uppercase flex items-center justify-center gap-2 shadow-[0_0_40px_rgba(246,115,183,0.4)] hover:shadow-[0_0_60px_rgba(246,115,183,0.6)] transition-all active:scale-[0.98]">
+                ACCEPT MISSION ⚡
+            </button>
+<button class="w-full py-2 text-on-surface-variant font-label font-bold text-[10px] tracking-[0.5em] uppercase hover:text-white transition-colors">
+                Decline
+            </button>
+</div>
+</div>
+</main>
+<!-- UI Ornament: Scanlines -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-[100] bg-[length:100%_2px,3px_100%]"></div>
+</body></html>

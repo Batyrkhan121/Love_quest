@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Date Quest | Profile Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&amp;family=Onest:wght@300;400;500;700&amp;family=Space+Grotesk:wght@300;400;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#ff95a0",
+                        "outline-variant": "#494847",
+                        "on-error-container": "#ffb2b9",
+                        "primary-fixed": "#c284ff",
+                        "on-primary-container": "#360061",
+                        "error": "#ff6e84",
+                        "surface-container-high": "#201f1f",
+                        "on-surface-variant": "#adaaaa",
+                        "tertiary-dim": "#f47786",
+                        "tertiary-fixed-dim": "#fa7c8b",
+                        "outline": "#777575",
+                        "surface-variant": "#262626",
+                        "background": "#0e0e0e",
+                        "surface-container-highest": "#262626",
+                        "primary": "#cc97ff",
+                        "on-primary": "#47007c",
+                        "on-surface": "#ffffff",
+                        "inverse-surface": "#fcf8f8",
+                        "surface-tint": "#cc97ff",
+                        "error-dim": "#d73357",
+                        "on-secondary-fixed-variant": "#922164",
+                        "on-tertiary-fixed": "#39000d",
+                        "on-tertiary": "#680921",
+                        "tertiary-container": "#fe7e8e",
+                        "on-secondary": "#4a002f",
+                        "on-primary-fixed": "#000000",
+                        "primary-container": "#c284ff",
+                        "surface-container-low": "#131313",
+                        "on-background": "#ffffff",
+                        "on-secondary-container": "#ffbeda",
+                        "secondary-fixed-dim": "#ffabd1",
+                        "primary-dim": "#9c48ea",
+                        "on-error": "#490013",
+                        "surface-bright": "#2c2c2c",
+                        "on-tertiary-container": "#570018",
+                        "secondary-container": "#85145a",
+                        "on-tertiary-fixed-variant": "#711227",
+                        "inverse-on-surface": "#565554",
+                        "secondary-dim": "#f271b5",
+                        "secondary": "#f673b7",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container": "#1a1919",
+                        "primary-fixed-dim": "#b971ff",
+                        "tertiary-fixed": "#ff909c",
+                        "error-container": "#a70138",
+                        "surface": "#0e0e0e",
+                        "on-secondary-fixed": "#690045",
+                        "secondary-fixed": "#ffc0db",
+                        "surface-container-lowest": "#000000",
+                        "inverse-primary": "#842cd3",
+                        "on-primary-fixed-variant": "#430076"
+                    },
+                    fontFamily: {
+                        "headline": ["Unbounded", "Space Grotesk"],
+                        "body": ["Onest", "Plus Jakarta Sans"],
+                        "label": ["Onest", "Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .dot-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(32, 31, 31, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .neon-halo {
+            box-shadow: 0 0 20px rgba(246, 115, 183, 0.4), inset 0 0 10px rgba(246, 115, 183, 0.4);
+        }
+        .crimson-glow {
+            box-shadow: 0 0 40px rgba(215, 51, 87, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 selection:text-primary min-h-screen relative overflow-x-hidden">
+<!-- Fixed Background Elements -->
+<div class="fixed inset-0 dot-grid z-0"></div>
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<!-- Navigation Shell -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full border border-white/10 bg-zinc-900/60 backdrop-blur-3xl flex justify-between items-center px-8 py-3 z-50 shadow-[0_0_20px_rgba(168,85,247,0.15)]">
+<div class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 animate-pulse font-headline">DATE QUEST</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-zinc-400 hover:text-white transition-colors font-headline font-bold tracking-tight text-sm hover:scale-105 duration-300" href="#">Quests</a>
+<a class="text-zinc-400 hover:text-white transition-colors font-headline font-bold tracking-tight text-sm hover:scale-105 duration-300" href="#">Matches</a>
+<a class="text-pink-500 font-bold border-b-2 border-pink-500 pb-1 font-headline tracking-tight text-sm hover:scale-105 duration-300" href="#">Protocol</a>
+<a class="text-zinc-400 hover:text-white transition-colors font-headline font-bold tracking-tight text-sm hover:scale-105 duration-300" href="#">Vault</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-purple-400 cursor-pointer hover:scale-110 transition-transform">notifications</span>
+<span class="material-symbols-outlined text-purple-400 cursor-pointer hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-secondary p-[1px]">
+<img class="w-full h-full rounded-full object-cover" data-alt="Cyberpunk character avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdte8ovIuMkBXb8BORxdCoEMT_JJtf1-KsuYS08s6A6ghX3xVYuHmaAhj6tZiG7YnEiu3LUJUSbEktAcU3tE-sLp-ruCJlkm9R2v3cYFiJA4qSgSTWxmOMsKeu20SEowwuMy7myC1LS-46w5tAn283DJHwX1TZ2ITsFwrdIR9C9tptVGrw9GrzqGMu_EsRk6OReVoYq84QpfX9qO6f-uKNxZYZ2Su0J3FJCHApKB54SlAIqPgaipDYKHExCGLEdG1DK0VsrAxbgOmB"/>
+</div>
+</div>
+</nav>
+<main class="relative z-10 pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto space-y-8">
+<!-- Section 1: Hero Bento -->
+<section class="w-full">
+<div class="glass-card rounded-xl p-10 md:p-16 flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<!-- Decorative background elements -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative mb-8">
+<div class="w-32 h-32 md:w-44 md:h-44 rounded-full p-1 bg-gradient-to-tr from-secondary to-primary neon-halo animate-pulse">
+<img class="w-full h-full rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="User avatar with neon halo glowing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7hAxq5tIt8Yjay2KrUv0su7s29CyajtjU5nm03S2MJbqga--e-yP3xLXL4cV56aZ_jfRx-QOu3Cb9ocjdxwy-Pq6QWvLiCwo4hW42O1sv8_o3kFnKXEe8vHpv-zn7RtwXLWZMGalJLmobLvQEaIEP81pQaO_W46OwdYpwjpl2tihSnEvfiTRcsuTCAjKrRas9OIUTz5O_aXzAKCMTCglrqr6gPPrgB_HT6oju-YsfShDlWzY00bpjVuyyObDRmlgj30R4iEhZY_RH"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-secondary text-on-secondary px-3 py-1 rounded-full text-[10px] font-headline font-black tracking-widest uppercase">LVL 42</div>
+</div>
+<h1 class="font-headline font-black text-4xl md:text-6xl tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-secondary via-primary to-secondary bg-[length:200%_auto] animate-gradient">
+                    NEON_VIOLET
+                </h1>
+<p class="text-on-surface-variant font-body text-lg max-w-md mx-auto mb-10">
+                    Last sync: 12 minutes ago from <span class="text-primary">Neo-Tokyo Protocol</span>
+</p>
+<button class="bg-surface-variant/60 backdrop-blur-xl border border-white/10 px-8 py-3 rounded-full font-headline font-bold text-xs tracking-widest uppercase hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(204,151,255,0.3)]">
+                    EDIT PROTOCOL
+                </button>
+</div>
+</section>
+<!-- Section 2: Settings Grid (Asymmetrical) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto">
+<!-- Card A: System Language -->
+<div class="md:col-span-4 glass-card rounded-xl p-8 hover:scale-[1.02] transition-all duration-500 cursor-pointer flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-12">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary">translate</span>
+</div>
+<span class="text-[10px] font-headline font-black tracking-tighter text-zinc-600 uppercase">Input Node</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg mb-2 text-white">SYSTEM LANGUAGE</h3>
+<div class="flex items-center justify-between text-on-surface-variant group-hover:text-primary transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">flag</span>
+<span class="font-body font-medium">ENGLISH</span>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Card B: Visual Protocol -->
+<div class="md:col-span-8 glass-card rounded-xl p-8 hover:scale-[1.02] transition-all duration-500 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-secondary text-4xl opacity-20 group-hover:opacity-100 transition-opacity" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="max-w-md">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">lock</span>
+<h3 class="font-headline font-bold text-xl text-white">VISUAL PROTOCOL</h3>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between bg-surface-container-lowest/50 p-4 rounded-lg border border-white/5">
+<span class="font-body font-bold text-sm tracking-wider uppercase">DARK MODE</span>
+<div class="w-12 h-6 bg-secondary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<p class="text-error font-body italic text-sm opacity-60">
+                            "Light mode is corrupted. System core prevents activation."
+                        </p>
+</div>
+</div>
+</div>
+<!-- Card C: Neural Sync -->
+<div class="md:col-span-12 glass-card rounded-xl p-8 hover:scale-[1.01] transition-all duration-500 group">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-white/10 group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-2xl text-white">NEURAL SYNC</h3>
+<p class="text-on-surface-variant font-body">Manage external interface connectivity</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-4 w-full md:w-auto">
+<div class="flex-1 md:flex-none flex items-center justify-between gap-6 bg-surface-container-high px-6 py-4 rounded-xl border border-white/5">
+<div class="flex flex-col">
+<span class="text-[10px] font-headline font-bold text-zinc-500 uppercase tracking-widest">Notification</span>
+<span class="font-body font-bold text-sm">PUSH ACCESS</span>
+</div>
+<div class="w-10 h-5 bg-primary/20 rounded-full relative cursor-pointer group/toggle">
+<div class="absolute left-1 top-1 w-3 h-3 bg-primary rounded-full group-hover/toggle:shadow-[0_0_10px_rgba(204,151,255,1)] transition-all"></div>
+</div>
+</div>
+<div class="flex-1 md:flex-none flex items-center justify-between gap-6 bg-surface-container-high px-6 py-4 rounded-xl border border-white/5">
+<div class="flex flex-col">
+<span class="text-[10px] font-headline font-bold text-zinc-500 uppercase tracking-widest">Interface</span>
+<span class="font-body font-bold text-sm">TELEGRAM LINK</span>
+</div>
+<div class="w-10 h-5 bg-secondary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Danger Zone -->
+<section class="pt-12 relative">
+<div class="absolute inset-0 bg-error/5 blur-3xl rounded-full pointer-events-none"></div>
+<div class="flex items-center gap-4 mb-8 relative">
+<span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-error/20"></span>
+<h2 class="font-headline font-black text-error text-xs tracking-[0.3em] uppercase">Critical Security Override</h2>
+<span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-error/20"></span>
+</div>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+<div class="bg-error/5 hover:bg-error/10 border border-error/20 rounded-xl p-8 cursor-pointer transition-all duration-300 crimson-glow group">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">heart_broken</span>
+<h4 class="font-headline font-bold text-white uppercase tracking-tighter">SEVER NEURAL LINK</h4>
+</div>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">Disconnect all active matches and clear your current discovery queue. This action cannot be undone.</p>
+<span class="text-error font-headline font-bold text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">PROCEED WITH CAUTION &gt;</span>
+</div>
+<div class="bg-zinc-900/40 hover:bg-error/10 border border-white/5 hover:border-error/20 rounded-xl p-8 cursor-pointer transition-all duration-300 group">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-error transition-colors" style="font-variation-settings: 'FILL' 1;">logout</span>
+<h4 class="font-headline font-bold text-white uppercase tracking-tighter">TERMINATE SESSION</h4>
+</div>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">Log out of the current device. Neural data will be encrypted and stored in the secure vault.</p>
+<span class="text-zinc-500 font-headline font-bold text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">SHUTDOWN INITIATED &gt;</span>
+</div>
+<div class="bg-[#FF3B3B]/5 hover:bg-[#FF3B3B]/10 border border-[#FF3B3B]/20 hover:border-[#FF3B3B]/50 rounded-xl p-8 cursor-pointer transition-all duration-300 group shadow-[0_0_20px_rgba(255,59,59,0.05)] hover:shadow-[0_0_40px_rgba(255,59,59,0.2)]">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-[#FF3B3B]" style="font-variation-settings: 'FILL' 1;">delete</span>
+<h4 class="font-headline font-bold text-white uppercase tracking-tighter">DELETE DIGITAL FOOTPRINT</h4>
+</div>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">Permanently wipe all data from the secure vault. This action is irreversible.</p>
+<span class="text-[#FF3B3B] font-headline font-bold text-[10px] tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">PERMANENT ERASE &gt;</span>
+</div></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-black/80 border-t border-white/5 py-16 relative z-10 overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
+<div class="max-w-7xl mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-10">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="font-headline font-bold text-zinc-500 text-xl tracking-tighter">DATE QUEST</div>
+<div class="font-body text-[10px] tracking-[0.2em] text-primary/60 font-bold uppercase">v.4.2.0 - STABLE PROTOCOL</div>
+</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-12">
+<a class="font-['Onest'] text-xs tracking-widest uppercase text-zinc-600 hover:text-zinc-300 hover:underline decoration-purple-500 underline-offset-8 transition-all" href="#">Privacy Policy</a>
+<a class="font-['Onest'] text-xs tracking-widest uppercase text-zinc-600 hover:text-zinc-300 hover:underline decoration-purple-500 underline-offset-8 transition-all" href="#">Terms of Engagement</a>
+<a class="font-['Onest'] text-xs tracking-widest uppercase text-zinc-600 hover:text-zinc-300 hover:underline decoration-purple-500 underline-offset-8 transition-all" href="#">Support</a>
+<a class="font-['Onest'] text-xs tracking-widest uppercase text-zinc-600 hover:text-zinc-300 hover:underline decoration-purple-500 underline-offset-8 transition-all" href="#">System Status</a>
+</div>
+<div class="text-zinc-700 font-body text-[10px] tracking-widest uppercase text-center md:text-right">
+                © 2024 DATE QUEST PROTOCOL. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<!-- FAB (Suppressed on Details/Settings as per Protocol) -->
+<!-- Suppression Logic: FAB is NOT rendered here because this is a Settings/Profile screen -->
+</body></html>
